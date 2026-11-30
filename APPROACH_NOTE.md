@@ -1,6 +1,6 @@
 # Approach note — Agentplace Full-Stack test task
 
-**Published agent:** [AGENT LINK — added after the agent is published in Agentplace]
+**Published agent:** https://bf0sggwarf6d.run.agentplace.io
 **API:** https://agentplace-store-api-zerd.onrender.com
 **Repo:** https://github.com/thisishammaddev/agentplace-store-api
 
@@ -36,8 +36,13 @@ Live API verification (2026-12-01, against https://agentplace-store-api-zerd.onr
 | GET /orders/ORD-9999 | 404 — "Unknown order id: ORD-9999" |
 | GET /quote?product_id=P002&qty=2 | 200 — total $178.00, in stock |
 
-Agent-level checks (same questions asked through the published agent) are run right
-after publishing and added here before submitting.
+Agent-level checks (verified on the published agent, 2026-12-01):
+
+| Question asked to the agent | Agent's answer |
+|---|---|
+| "How many units of product P001 are in stock?" | "P001 — Wireless Headphones: 14 units are currently in stock." |
+| "What is the status of order ORD-1001?" | "Order ORD-1001 is shipped. It contains P001 and the order total is $59.99 USD." |
+| "Give me a price quote for 2 units of product P002." | "2 × P002 — Mechanical Keyboard. Unit price: $89.00 USD. Total: $178.00 USD. In stock (7 units)." |
 
 ## What I'd change for production
 
@@ -51,5 +56,8 @@ after publishing and added here before submitting.
 
 ## Where I hit the platform's limits
 
-- [Completed honestly right after building the agent in Agentplace — anything about
-  tool-call formatting, error surfacing, or publishing. If nothing, one line saying so.]
+- The builder configured the API tools from a natural-language description rather than
+  an imported OpenAPI spec, so I verified every endpoint end-to-end through the
+  published agent before submitting — all three returned the live API values.
+- Minor surfacing nuance: a stock answer gives the quantity but does not volunteer the
+  unit price unless the customer asks for a quote.
