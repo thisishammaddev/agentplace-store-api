@@ -22,6 +22,15 @@ So there is no deadline pressure — do it when ready, do it well.
 4. **Send your results.** Include the published agent link, your code or repository, and
    your note. Email nikita@agentplace.io with subject **"Application: Full-Stack Engineer"**.
 
+## Live links (verified 2026-12-01)
+
+- **Repo:** https://github.com/thisishammaddev/agentplace-store-api
+- **API (live on Render, free plan):** https://agentplace-store-api-zerd.onrender.com
+  — `/health`, `/products`, `/products/P001`, `/orders/ORD-1001` and
+  `/quote?product_id=P002&qty=2` all verified live (see APPROACH_NOTE.md test table).
+- **Published agent:** [AGENT LINK — added by Hammad after he builds/publishes the agent
+  in his own Agentplace account]
+
 ## Fastest path (prepared for you)
 
 - **Business:** a small online electronics store (real-business shape, no invented

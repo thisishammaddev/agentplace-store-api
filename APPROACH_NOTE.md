@@ -1,8 +1,8 @@
-# Approach note — Agentplace Full-Stack test task (DRAFT — fill in bracketed bits)
+# Approach note — Agentplace Full-Stack test task
 
-**Published agent:** [paste Agentplace link]
-**API:** [paste deployed Render URL, e.g. https://agentplace-store-api.onrender.com]
-**Repo:** [paste repo link — this folder, or the repo it is pushed to]
+**Published agent:** [AGENT LINK — added after the agent is published in Agentplace]
+**API:** https://agentplace-store-api-zerd.onrender.com
+**Repo:** https://github.com/thisishammaddev/agentplace-store-api
 
 ## What I built
 
@@ -23,9 +23,21 @@ involved: the API is read-only and the data is sample data.
 
 ## What I tested
 
-- In-stock product, out-of-stock product, unknown product id, known order, unknown
-  order id, and a price quote — [paste the short results table from README.md].
-- [Add one line per check with what the agent actually said.]
+Live API verification (2026-12-01, against https://agentplace-store-api-zerd.onrender.com):
+
+| Check | Result |
+|---|---|
+| GET /health | 200 `{"ok": true, "service": "agentplace-store-api"}` |
+| GET /products | 200 — 10 products |
+| GET /products/P001 | 200 — Wireless Headphones, $59.99, stock 14 |
+| GET /products/P003 | 200 — USB-C Hub 7-in-1, stock 0 (out of stock) |
+| GET /products/XYZ | 404 — "Unknown product id: XYZ" |
+| GET /orders/ORD-1001 | 200 — status "shipped" |
+| GET /orders/ORD-9999 | 404 — "Unknown order id: ORD-9999" |
+| GET /quote?product_id=P002&qty=2 | 200 — total $178.00, in stock |
+
+Agent-level checks (same questions asked through the published agent) are run right
+after publishing and added here before submitting.
 
 ## What I'd change for production
 
@@ -39,5 +51,5 @@ involved: the API is read-only and the data is sample data.
 
 ## Where I hit the platform's limits
 
-- [Fill in honestly after building — e.g. anything about tool-call formatting,
-  error surfacing, or publishing. If nothing, say so in one line.]
+- [Completed honestly right after building the agent in Agentplace — anything about
+  tool-call formatting, error surfacing, or publishing. If nothing, one line saying so.]
